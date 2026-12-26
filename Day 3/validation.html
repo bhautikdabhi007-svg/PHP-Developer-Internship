@@ -1,0 +1,35 @@
+<!--Forms and input validation
+Build a registration form using GET and POST.
+Validate required fields, email and phone on the server, 
+show error messages, and escape output with htmlspecialchars.-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+</head>
+<body>
+    <h2>Student Registration Form</h2> <!-- Form to collect student information -->
+    
+    <!-- Form submission to validation.php using POST method -->
+    <form action="validation.php" method="POST">
+        Student Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Student Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        Student Phone:
+        <input type="tel" name="phone" required>
+        <br><br>
+        <input type="submit" value="Register">
+    </form>
+    <br>
+    <!-- Link to search.php for searching student information -->
+    <a href="search.php">Go to Search Form</a>
+</body>
+</html>
