@@ -1,0 +1,91 @@
+College Notice Board – Complete SQL Queries
+
+1. SELECT – View Records
+
+All notices:
+SELECT * FROM notices;
+
+All users:
+SELECT * FROM users;
+
+All categories:
+SELECT * FROM categories;
+
+Only faculty users:
+SELECT * FROM users
+WHERE role = 'faculty';
+
+
+2. INSERT – Add New Records
+
+Add new user:
+INSERT INTO users(name, email, password, role)
+VALUES('abc', 'abc@gmail.com', 'abc@123', 'faculty');
+
+
+Add new category:
+INSERT INTO categories(category_name, description)
+VALUES('Workshop', 'Technical workshop announcements.');
+
+
+Add new notice:
+INSERT INTO notices(title, description, category_id, user_id, created_by, notice_date)
+VALUES('Technical Workshop','Workshop registration starts from Monday.',5,2,2,'2027-01-13');
+
+
+3. UPDATE – Update Records
+
+Update notice:
+UPDATE notices SET
+title = 'Updated Workshop Notice',
+description = 'Workshop starts from next Monday.'
+WHERE notice_id = 4;
+
+Update category:
+UPDATE categories SET 
+description = 'Updated technical workshop information.'
+WHERE category_id = 5;
+
+Update user:
+UPDATE users SET
+name = 'pqr'
+WHERE user_id = 5;
+
+
+4. DELETE – Delete Records
+
+Delete notice:
+DELETE FROM notices
+WHERE notice_id = 4;
+
+Delete category:
+DELETE FROM categories
+WHERE category_id = 5;
+
+Delete user:
+DELETE FROM users
+WHERE user_id = 5;
+
+
+5. JOIN – Combine Three Tables
+
+SELECT
+    n.notice_id,
+    n.title,
+    n.description AS notice_description,
+    c.category_name,
+    c.description AS category_description,
+    u.user_id,
+    u.name AS created_by_name,
+    u.email,
+    u.role,
+    n.notice_date,
+    n.created_at
+
+FROM notices AS n
+
+INNER JOIN categories AS c
+ON n.category_id = c.category_id
+
+INNER JOIN users AS u
+ON n.user_id = u.user_id
