@@ -1,0 +1,127 @@
+College Notice Board – Complete SQL Queries
+
+Database Name: college_notice_board
+
+1. SELECT – View Records
+
+Display all notices:
+SELECT * FROM notices;
+
+Display all users:
+SELECT * FROM users;
+
+Display all categories:
+SELECT * FROM categories;
+
+Display only faculty users:
+SELECT * FROM users
+WHERE role = 'faculty';
+
+Display active notices:
+SELECT * FROM notices
+WHERE status = 'active';
+
+2. INSERT – Add New Records
+
+Add a new user:
+INSERT INTO users (name, email, password, role)
+VALUES ('ABC', 'abc@gmail.com', 'TEST_ONLY_123', 'faculty');
+
+Add a new category:
+INSERT INTO categories (category_name, description)
+VALUES ('Workshop', 'Technical workshop announcements.');
+
+Add a new notice:
+INSERT INTO notices
+(title, description, category_id, user_id, notice_date, status, expiry_date)
+VALUES('Technical Workshop','Workshop registration starts from Monday.',1, 2, '2027-01-13', 'active', '2027-02-13');
+
+3. UPDATE – Update Records
+
+Update a notice:
+UPDATE notices SET title = 'Updated Workshop Notice', 
+description = 'Workshop starts from next Monday.' 
+WHERE notice_id = 4;
+
+Update a category:
+UPDATE categories SET 
+description = 'Updated technical workshop information.' 
+WHERE category_id = 1;
+
+Update a user:
+UPDATE users SET 
+name = 'PQR'
+WHERE user_id = 5;
+
+Update notice status:
+UPDATE notices
+SET status = 'inactive'
+WHERE notice_id = 4;
+
+4. DELETE – Delete Records
+
+Delete a notice:
+DELETE FROM notices
+WHERE notice_id = 4;
+
+Delete a category:
+DELETE FROM categories
+WHERE category_id = 5;
+
+Delete a user:
+DELETE FROM users
+WHERE user_id = 5;
+
+Note: Delete related notices before deleting a category or user because foreign key constraints may prevent deletion.
+
+5. JOIN – Combine Three Tables
+
+Display notice details along with category and user information.
+
+SELECT
+    n.notice_id,
+    n.title,
+    n.description AS notice_description,
+    c.category_name,
+    c.description AS category_description,
+    u.user_id,
+    u.name AS created_by_name,
+    u.email,
+    u.role,
+    n.notice_date,
+    n.status,
+    n.expiry_date,
+    n.created_at
+
+FROM notices AS n
+
+INNER JOIN categories AS c
+ON n.category_id = c.category_id
+
+INNER JOIN users AS u
+ON n.user_id = u.user_id;
+
+6. Database Improvements
+
+Remove duplicate column:
+
+The `created_by` column was removed. The `user_id` column is used as the foreign key to identify the user who created a notice.
+
+SQL Query:
+ALTER TABLE notices
+DROP FOREIGN KEY notices_ibfk_2;
+
+ALTER TABLE notices
+DROP COLUMN created_by;
+
+Add notice status and expiry date:
+ALTER TABLE notices
+ADD COLUMN status ENUM('active', 'inactive')
+DEFAULT 'active' NOT NULL,
+ADD COLUMN expiry_date DATE NULL;
+
+
+7. Password Security Note
+
+The password values currently used in the database are temporary test values for practice only. They are not real user passwords.
+Secure password hashing using PHP `password_hash()` and `password_verify()` will be implemented in Day 8.
